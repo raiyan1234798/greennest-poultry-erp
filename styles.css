@@ -56,3 +56,18 @@ td{padding:10px 8px;border-bottom:1px solid #eef2ee;white-space:nowrap}tr:hover 
 @media(max-width:860px){#sidebar{position:fixed;left:-260px}#sidebar.open{left:0;box-shadow:0 0 60px rgba(0,0,0,.4)}
 #content{padding:16px}.pinfo{display:none}.fgrid{grid-template-columns:1fr}.topbar{padding:10px 12px;gap:8px}#farmSelect{display:none}}
 @media print{#sidebar,.topbar,footer,.toolbar,.btn{display:none!important}#content{padding:0}}
+/* v2 premium upgrade */
+body{background:linear-gradient(180deg,#eef4ee,#f7f9f7)}
+.kpi{border-radius:18px;position:relative;overflow:hidden;transition:.2s}.kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,60,35,.12)}
+.kpi:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#14532d,#65a30d,#eab308)}
+.card{border-radius:18px}.btn.primary{background:linear-gradient(135deg,#14532d,#1d6a3c)}
+#nav button.active{background:linear-gradient(135deg,#1d6a3c,#2f8550);box-shadow:0 6px 16px rgba(29,106,60,.35)}
+.modal-card{animation:pop .22s ease}@keyframes pop{from{transform:scale(.96) translateY(8px);opacity:0}}
+.toast{animation:pop .25s ease}
+.tour{position:fixed;inset:0;background:rgba(8,20,12,.62);z-index:80;display:grid;place-items:end center;padding:18px}
+.tour-card{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.35);animation:pop .25s ease}
+.tour-card h3{margin:0 0 8px;color:#14532d;font-size:20px}.tour-dots{display:flex;gap:6px;margin:14px 0}.tour-dots i{width:26px;height:5px;border-radius:99px;background:#d7e0d8}.tour-dots i.on{background:#1d6a3c}
+.bottomnav{display:none}
+@media(max-width:860px){.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#17211b;z-index:40;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bottomnav button{flex:1;background:none;border:0;color:#c9d8cc;font-size:11px;padding:7px 2px;border-radius:10px}.bottomnav button.active{background:#1d6a3c;color:#fff}
+#content{padding-bottom:86px}footer{padding-bottom:76px}}

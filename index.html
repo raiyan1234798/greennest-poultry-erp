@@ -9,7 +9,7 @@
     <div class="logo">🌿</div><h1>GreenNest Poultry ERP</h1>
     <p class="tag">Smart Farm. Better Growth. Higher Profit.</p>
     <p class="muted">Broiler farm operations, batches, feed, suppliers, purchases, sales & profit — in one place.</p>
-    <button class="btn primary big" onclick="enterApp()">Enter Demo Dashboard →</button>
+    <button class="btn primary big" onclick="enterApp()">Enter Demo Dashboard →</button><button class="btn big" style="margin-top:0" onclick="enterApp();startTour()">▶ Start Guided Demo Tour</button>
     <p class="demo-badge">DEMO DATA — fictional sample records, not real farm data</p>
     <p class="brand">Developed by <b>Z3CONNECT</b></p>
   </div>
@@ -24,8 +24,9 @@
   <div class="main">
     <header class="topbar">
       <button class="icon-btn" onclick="toggleSidebar()" aria-label="Menu">☰</button>
-      <div class="search"><input id="globalSearch" placeholder="🔍 Search batches, suppliers, invoices…" oninput="render()"></div>
+      <div class="search"><input id="globalSearch" placeholder="🔍 Search… (Ctrl+K)" oninput="render()"></div>
       <select id="farmSelect" onchange="render()"></select>
+      <button class="btn primary small" onclick="startTour()">▶ Guided Tour</button>
       <button class="icon-btn" onclick="showAlerts()" aria-label="Notifications">🔔<span id="alertCount" class="badge"></span></button>
       <button class="icon-btn" onclick="showSettings()" aria-label="Settings">⚙️</button>
       <div class="profile"><div class="avatar">R</div><div class="pinfo"><b>Farm Manager</b><small>GreenNest Demo</small></div></div>

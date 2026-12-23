@@ -441,3 +441,18 @@ function recalc(kind,rec){
  if(kind==='batches')rec.paid=Math.max(0,rec.initial-(rec.free||0));
 }
 save();
+/* v2: guided tour, bottom nav, shortcuts */
+const TOUR=[['dashboard','Welcome to GreenNest 🌿','Live bird population, mortality, feed, revenue and profit — all calculated from real records.'],['batches','Batch Management 🐔','Every batch tracked from chick placement to dispatch: live birds, weight, feed and profit.'],['daily','Daily Records 📝','Enter mortality + feed in seconds. Closing bird count updates automatically.'],['suppliers','Suppliers 🤝','Feed, chick and medicine suppliers with purchase, payment and outstanding history.'],['purchases','Purchases 🛒','Create a ₹35,000 feed purchase, receive goods, inventory updates instantly.'],['payments','Supplier Payments 💳','Pay ₹20,000 partially — remaining ₹15,000 balance tracked automatically.'],['sales','Sales & Customers 💰','Record bird sales, customer outstanding and batch revenue in one flow.'],['reports','Reports & Analytics 📈','Batch profitability, cost per bird, cost per kg, FCR — export CSV or print.']];
+let tourStep=-1;
+function startTour(){tourStep=0;showTour()}
+function showTour(){document.querySelector('.tour')?.remove();if(tourStep<0||tourStep>=TOUR.length){tourStep=-1;return}
+ const [v,t,d]=TOUR[tourStep];go(v);
+ const el=document.createElement('div');el.className='tour';
+ el.innerHTML=`<div class="tour-card"><small style="color:#65a30d;font-weight:800">GUIDED DEMO · ${tourStep+1}/${TOUR.length}</small><h3>${t}</h3><p class="muted">${d}</p><div class="tour-dots">${TOUR.map((_,i)=>`<i class="${i<=tourStep?'on':''}"></i>`).join('')}</div><div style="display:flex;gap:10px;justify-content:space-between"><button class="btn" onclick="tourStep=-1;showTour()">Skip</button><div style="display:flex;gap:10px">${tourStep>0?'<button class="btn" onclick="tourStep--;showTour()">← Back</button>':''}<button class="btn primary" onclick="tourStep++;showTour()">${tourStep===TOUR.length-1?'Finish ✓':'Next →'}</button></div></div></div>`;
+ document.body.appendChild(el)}
+function buildBottomNav(){if(document.querySelector('.bottomnav'))return;const n=document.createElement('nav');n.className='bottomnav';
+ n.innerHTML=[['dashboard','📊<br>Home'],['batches','🐔<br>Batches'],['daily','📝<br>Daily'],['sales','💰<br>Sales'],['reports','📈<br>Reports']].map(([v,l])=>`<button data-v="${v}" onclick="go('${v}')">${l}</button>`).join('');
+ document.body.appendChild(n)}
+const _render=render;render=function(){_render();buildBottomNav();document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.toggle('active',b.dataset.v===view))};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelector('#globalSearch')?.focus()}
+ if(e.key==='Escape'){closeModal();tourStep=-1;showTour()}});
