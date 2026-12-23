@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenNest Poultry ERP — Z3CONNECT</title>
+<meta name="description" content="Smart Farm. Better Growth. Higher Profit. Poultry farm management demo by Z3CONNECT.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<div id="login" class="login">
+  <div class="login-card">
+    <div class="logo">🌿</div><h1>GreenNest Poultry ERP</h1>
+    <p class="tag">Smart Farm. Better Growth. Higher Profit.</p>
+    <p class="muted">Broiler farm operations, batches, feed, suppliers, purchases, sales & profit — in one place.</p>
+    <button class="btn primary big" onclick="enterApp()">Enter Demo Dashboard →</button>
+    <p class="demo-badge">DEMO DATA — fictional sample records, not real farm data</p>
+    <p class="brand">Developed by <b>Z3CONNECT</b></p>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside id="sidebar">
+    <div class="side-logo"><span>🌿</span><div><b>GreenNest</b><small>Poultry ERP</small></div></div>
+    <nav id="nav"></nav>
+    <div class="side-foot">DEMO DATA<br><b>Z3CONNECT</b></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+      <div class="search"><input id="globalSearch" placeholder="🔍 Search batches, suppliers, invoices…" oninput="render()"></div>
+      <select id="farmSelect" onchange="render()"></select>
+      <button class="icon-btn" onclick="showAlerts()" aria-label="Notifications">🔔<span id="alertCount" class="badge"></span></button>
+      <button class="icon-btn" onclick="showSettings()" aria-label="Settings">⚙️</button>
+      <div class="profile"><div class="avatar">R</div><div class="pinfo"><b>Farm Manager</b><small>GreenNest Demo</small></div></div>
+    </header>
+    <main id="content"></main>
+    <footer>GreenNest Poultry ERP · Smart Farm. Better Growth. Higher Profit. · <b>Z3CONNECT</b> · Demo data</footer>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-card">
+  <div class="modal-head"><h3 id="modalTitle"></h3><button class="icon-btn" onclick="closeModal()">✕</button></div>
+  <form id="modalForm"></form>
+</div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="script.js"></script>
+</body></html>
